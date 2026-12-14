@@ -12,31 +12,34 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
     :root {
-      --sky: #5B9BD5;
-      --sky-soft: #E8F4FC;
-      --mint: #7EC8A3;
-      --mint-soft: #E6F7EF;
-      --cream: #FDF6E9;
-      --peach: #F5C6AA;
-      --lavender: #C9B1FF;
-      --ink: #2C3E50;
-      --muted: #64748B;
+      --sky: #2D6A4F;
+      --sky-soft: #E6F4EC;
+      --mint: #40916C;
+      --mint-soft: #E8F5E9;
+      --gold: #B8860B;
+      --gold-deep: #9A7209;
+      --gold-soft: #FBF3D5;
+      --cream: #FDF8E8;
+      --peach: #E9C46A;
+      --lavender: #95D5B2;
+      --ink: #1B4332;
+      --muted: #52796F;
       --card: #FFFFFF;
-      --bg: #F4F8FB;
+      --bg: #F5F9F4;
       --radius: 1rem;
-      --shadow-soft: 0 4px 20px rgba(91, 155, 213, 0.08);
-      --shadow-hover: 0 8px 28px rgba(91, 155, 213, 0.14);
+      --shadow-soft: 0 4px 20px rgba(45, 106, 79, 0.10);
+      --shadow-hover: 0 8px 28px rgba(184, 134, 11, 0.16);
     }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
       -webkit-tap-highlight-color: transparent;
       color: var(--ink);
       background: var(--bg);
       background-image:
-        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(91,155,213,0.12), transparent),
-        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(126,200,163,0.10), transparent),
-        radial-gradient(ellipse 50% 30% at 50% 100%, rgba(245,198,170,0.08), transparent);
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(184,134,11,0.14), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(45,106,79,0.12), transparent),
+        radial-gradient(ellipse 50% 30% at 50% 100%, rgba(64,145,108,0.08), transparent);
       min-height: 100vh;
       line-height: 1.5;
     }
@@ -46,15 +49,15 @@
 
     /* Header */
     .app-header {
-      background: linear-gradient(135deg, #4A90C8 0%, #5B9BD5 45%, #6BB3D9 100%);
-      box-shadow: 0 2px 16px rgba(74, 144, 200, 0.25);
+      background: linear-gradient(135deg, #9A7209 0%, #B8860B 40%, #2D6A4F 100%);
+      box-shadow: 0 2px 16px rgba(45, 106, 79, 0.28);
       position: sticky; top: 0; z-index: 50;
     }
     .app-header::after {
       content: '';
       position: absolute; bottom: -1px; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, #F5C6AA, #FDF6E9, #7EC8A3, #C9B1FF, #F5C6AA);
-      opacity: 0.7;
+      background: linear-gradient(90deg, #E9C46A, #FBF3D5, #52B788, #2D6A4F, #E9C46A);
+      opacity: 0.85;
     }
     .logo-badge {
       width: 2.5rem; height: 2.5rem;
@@ -68,24 +71,24 @@
 
     /* Nav */
     #mainNav {
-      background: rgba(255,255,255,0.92);
+      background: rgba(255,255,255,0.94);
       backdrop-filter: blur(12px);
-      border-color: rgba(91,155,213,0.12) !important;
-      box-shadow: 0 -2px 20px rgba(91,155,213,0.08);
+      border-color: rgba(45,106,79,0.14) !important;
+      box-shadow: 0 -2px 20px rgba(45,106,79,0.10);
     }
     @media (min-width: 768px) {
-      #mainNav { box-shadow: 0 2px 12px rgba(91,155,213,0.06); }
+      #mainNav { box-shadow: 0 2px 12px rgba(184,134,11,0.08); }
     }
     .tab-btn {
       border-radius: 0.85rem !important;
       transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
       font-weight: 600;
     }
-    .tab-btn:hover { background: var(--sky-soft) !important; color: var(--sky) !important; }
+    .tab-btn:hover { background: var(--gold-soft) !important; color: var(--gold-deep) !important; }
     .tab-btn.text-indigo-600, .tab-btn.bg-indigo-50\/70 {
-      background: var(--sky-soft) !important;
-      color: #3B7CB8 !important;
-      box-shadow: inset 0 -2px 0 var(--sky);
+      background: linear-gradient(180deg, var(--gold-soft), var(--sky-soft)) !important;
+      color: #1B4332 !important;
+      box-shadow: inset 0 -2px 0 var(--gold);
     }
     .tab-btn i { opacity: 0.9; }
 
@@ -94,7 +97,7 @@
     .tab-content > .bg-white,
     .tab-content .bg-white {
       border-radius: 1.15rem !important;
-      border-color: rgba(91,155,213,0.12) !important;
+      border-color: rgba(45,106,79,0.14) !important;
       box-shadow: var(--shadow-soft) !important;
       transition: box-shadow 0.2s ease, transform 0.2s ease;
     }
@@ -115,7 +118,7 @@
       max-width: 26rem !important;
     }
     #loginScreen .login-hero {
-      background: linear-gradient(135deg, #3B7CB8 0%, #5B9BD5 50%, #6BB3D9 100%);
+      background: linear-gradient(135deg, #9A7209 0%, #B8860B 45%, #2D6A4F 100%);
       color: #fff;
       padding: 1.35rem 1.25rem 1.5rem;
       position: relative;
@@ -156,17 +159,21 @@
 
     /* Primary buttons soft sky */
     button.bg-indigo-600, .bg-indigo-600 {
-      background: linear-gradient(135deg, #4A90C8, #5B9BD5) !important;
+      background: linear-gradient(135deg, #2D6A4F, #40916C) !important;
       border: none;
-      box-shadow: 0 4px 12px rgba(74, 144, 200, 0.28);
+      box-shadow: 0 4px 12px rgba(45, 106, 79, 0.30);
     }
     button.bg-indigo-600:hover, .bg-indigo-600:hover {
-      background: linear-gradient(135deg, #3B7CB8, #4A90C8) !important;
+      background: linear-gradient(135deg, #1B4332, #2D6A4F) !important;
       filter: brightness(1.03);
     }
     button.bg-emerald-600 {
-      background: linear-gradient(135deg, #5DB38A, #7EC8A3) !important;
-      box-shadow: 0 4px 12px rgba(94, 179, 138, 0.25);
+      background: linear-gradient(135deg, #B8860B, #D4A017) !important;
+      box-shadow: 0 4px 12px rgba(184, 134, 11, 0.28);
+      color: #1B4332 !important;
+    }
+    button.bg-emerald-600:hover {
+      background: linear-gradient(135deg, #9A7209, #B8860B) !important;
     }
     button.bg-rose-600 {
       background: linear-gradient(135deg, #E07A7A, #F0A0A0) !important;
@@ -179,29 +186,29 @@
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     input:focus, select:focus, textarea:focus {
-      border-color: var(--sky) !important;
-      box-shadow: 0 0 0 3px rgba(91,155,213,0.18) !important;
+      border-color: var(--mint) !important;
+      box-shadow: 0 0 0 3px rgba(184,134,11,0.22) !important;
       outline: none;
     }
 
     /* Hero gradient cards (parent overview etc) */
     .bg-gradient-to-br.from-indigo-700,
     .bg-gradient-to-r.from-indigo-700 {
-      background: linear-gradient(135deg, #4A90C8 0%, #5B9BD5 40%, #6B8FCE 100%) !important;
+      background: linear-gradient(135deg, #9A7209 0%, #B8860B 35%, #2D6A4F 100%) !important;
       border-radius: 1.25rem !important;
-      box-shadow: 0 8px 28px rgba(74,144,200,0.22);
+      box-shadow: 0 8px 28px rgba(45,106,79,0.22);
     }
 
     /* Soft accent chips */
     .bg-indigo-50 { background-color: var(--sky-soft) !important; }
-    .text-indigo-600, .text-indigo-700 { color: #3B7CB8 !important; }
-    .border-indigo-100, .border-indigo-200 { border-color: rgba(91,155,213,0.25) !important; }
-    .bg-emerald-50 { background-color: var(--mint-soft) !important; }
-    .text-emerald-600, .text-emerald-700 { color: #3D9B6E !important; }
+    .text-indigo-600, .text-indigo-700 { color: #2D6A4F !important; }
+    .border-indigo-100, .border-indigo-200 { border-color: rgba(45,106,79,0.28) !important; }
+    .bg-emerald-50 { background-color: var(--gold-soft) !important; }
+    .text-emerald-600, .text-emerald-700 { color: #9A7209 !important; }
 
     /* Tables */
-    table thead { background: var(--sky-soft) !important; }
-    table thead th { color: #3B7CB8; font-weight: 700; }
+    table thead { background: linear-gradient(90deg, var(--gold-soft), var(--sky-soft)) !important; }
+    table thead th { color: #1B4332; font-weight: 700; }
 
     /* TKB – ngày hôm nay */
     .tkb-today-head {
@@ -287,7 +294,7 @@
     [id$="Modal"] > div {
       border-radius: 1.35rem !important;
       box-shadow: 0 20px 50px rgba(44,62,80,0.18) !important;
-      border: 1px solid rgba(91,155,213,0.12);
+      border: 1px solid rgba(45,106,79,0.14);
     }
 
     /* Decorative dots on main */
@@ -298,7 +305,7 @@
       position: fixed;
       width: 120px; height: 120px;
       top: 80px; right: -30px;
-      background: radial-gradient(circle, rgba(201,177,255,0.15), transparent 70%);
+      background: radial-gradient(circle, rgba(184,134,11,0.16), transparent 70%);
       border-radius: 50%;
       z-index: 0;
     }
@@ -412,7 +419,7 @@
         <span id="badgeBaobai" class="hidden absolute top-0.5 right-1 min-w-[1rem] h-4 px-1 rounded-full bg-red-500 text-white text-[9px] font-bold leading-4 text-center">0</span>
       </button>
       <button onclick="switchTab('tab-tkb')" id="btn-tab-tkb" class="tab-btn flex-1 md:flex-initial py-2 px-3 rounded-xl flex flex-col md:flex-row items-center justify-center gap-1 text-slate-500 hover:text-indigo-600 transition">
-        <i class="fa-solid fa-calendar-days text-base md:text-sm"></i><span>Thời khoá biểu</span>
+        <i class="fa-solid fa-calendar-days text-base md:text-sm"></i><span>Thời khóa biểu</span>
       </button>
       <button onclick="switchTab('tab-nendep')" id="btn-tab-nendep" class="tab-btn flex-1 md:flex-initial py-2 px-3 rounded-xl flex flex-col md:flex-row items-center justify-center gap-1 text-slate-500 hover:text-indigo-600 transition">
         <i class="fa-solid fa-ranking-star text-base md:text-sm"></i><span>Thi đua cả lớp</span>
@@ -543,7 +550,7 @@
         <div class="bg-gradient-to-br from-indigo-700 via-indigo-800 to-slate-900 text-white p-4 md:p-5 rounded-2xl shadow-lg space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
             <div>
-              <span class="text-[11px] font-semibold text-indigo-200 uppercase tracking-wider">Thông Tin Thi Đua Của Con</span>
+              <span class="text-[11px] font-semibold text-indigo-200 uppercase tracking-wider">Thông tin thi đua của con</span>
               <h3 class="text-base md:text-lg font-bold" id="phChildFullName">Học sinh: ...</h3>
             </div>
             <div class="text-right">
@@ -575,7 +582,7 @@
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between border-b pb-2">
               <h4 class="font-bold text-xs md:text-sm text-slate-800 flex items-center gap-1.5">
-                <i class="fa-solid fa-book-open text-indigo-600"></i> Báo Bài Còn Hạn
+                <i class="fa-solid fa-book-open text-indigo-600"></i> Báo bài còn hạn
               </h4>
               <span class="text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 font-medium">Gần hạn lên đầu</span>
             </div>
@@ -584,7 +591,7 @@
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between border-b pb-2">
               <h4 class="font-bold text-xs md:text-sm text-slate-800 flex items-center gap-2">
-                <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> Nhật Ký Nề Nếp Tuần Này
+                <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> Nhật ký nề nếp tuần này
               </h4>
               <span class="text-[11px] text-slate-400 font-medium">Thứ 2 - Thứ 7</span>
             </div>
@@ -607,7 +614,7 @@
       <div id="tab-baobai" class="tab-content hidden space-y-4">
         <div class="flex items-center justify-between bg-white p-4 rounded-2xl border shadow-sm">
           <div>
-            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2"><i class="fa-solid fa-book-bookmark text-indigo-600"></i> Quản Lý Sổ Báo Bài</h3>
+            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2"><i class="fa-solid fa-book-bookmark text-indigo-600"></i> Quản lý sổ báo bài</h3>
             <p class="text-xs text-slate-500">Xếp theo hạn nộp gần nhất • Quá hạn tự động xoá</p>
           </div>
           <button id="btnAddBaobaiTab" onclick="openBaobaiModal()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow flex items-center gap-1.5 transition">
@@ -620,7 +627,7 @@
         <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
             <div>
-              <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2"><i class="fa-solid fa-file-arrow-down text-indigo-600"></i> Tài Liệu Học Tập</h3>
+              <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2"><i class="fa-solid fa-file-arrow-down text-indigo-600"></i> Tài liệu học tập</h3>
               <p class="text-[11px] text-slate-500">Đề cương, đề ôn, tài liệu tham khảo – học sinh tải về</p>
             </div>
             <button id="btnAddTailieu" onclick="openTailieuModal()" class="hidden px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow flex items-center gap-1">
@@ -635,14 +642,14 @@
       <div id="tab-tkb" class="tab-content hidden space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 md:p-4 rounded-2xl border shadow-sm">
           <div>
-            <h3 class="font-bold text-slate-800 text-sm md:text-base flex items-center gap-1.5"><i class="fa-solid fa-calendar-days text-indigo-600"></i> Thời Khoá Biểu Lớp 9A3</h3>
+            <h3 class="font-bold text-slate-800 text-sm md:text-base flex items-center gap-1.5"><i class="fa-solid fa-calendar-days text-indigo-600"></i> Thời khóa biểu lớp 9A3</h3>
             <p class="text-[11px] text-slate-500">Từ Thứ 2 đến Thứ 6</p>
             <p id="tkbTodayNote" class="text-[11px] text-amber-700 font-semibold mt-0.5 hidden"></p>
           </div>
           <div class="flex items-center gap-2">
             <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-bold">
-              <button onclick="setTkbSession('morning')" id="btnTkbMorning" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-indigo-700">Buổi Sáng</button>
-              <button onclick="setTkbSession('afternoon')" id="btnTkbAfternoon" class="px-3 py-1.5 rounded-lg text-slate-600">Buổi Chiều</button>
+              <button onclick="setTkbSession('morning')" id="btnTkbMorning" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-indigo-700">Buổi sáng</button>
+              <button onclick="setTkbSession('afternoon')" id="btnTkbAfternoon" class="px-3 py-1.5 rounded-lg text-slate-600">Buổi chiều</button>
             </div>
             <button id="btnEditTkb" onclick="openTkbConfigModal()" class="hidden px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow flex items-center gap-1 transition">
               <i class="fa-solid fa-pen-to-square"></i> Cập nhật TKB
@@ -861,7 +868,7 @@
               <h3 class="font-bold text-slate-800 text-sm md:text-base flex items-center gap-1.5">
                 <i class="fa-solid fa-border-all text-indigo-600"></i> Sơ đồ lớp 9A3
               </h3>
-              <p class="text-[11px] text-slate-500">THCS Chu Văn An • Kéo thả đổi chỗ (chỉ GVCN)</p>
+              <p class="text-[11px] text-slate-500">THCS Chu Văn An • Kéo thả đổi chỗ / chuyển tổ (GVCN, Lớp trưởng, Lớp phó học tập)</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <span id="sodoEditHint" class="hidden text-[11px] text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 font-medium">
@@ -876,7 +883,7 @@
             </div>
           </div>
           <div class="bg-gradient-to-b from-sky-50 to-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="bg-indigo-700 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="bg-gradient-to-r from-amber-700 to-emerald-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <i class="fa-solid fa-school text-amber-300"></i>
                 <span class="font-bold text-sm">SƠ ĐỒ LỚP HỌC – 9A3</span>
@@ -1004,7 +1011,7 @@
         <div id="parentChatView" class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div class="border-b pb-3 flex items-center justify-between">
             <div>
-              <h3 class="font-bold text-sm md:text-base text-slate-800 flex items-center gap-2"><i class="fa-solid fa-comments text-indigo-600"></i> Hộp Thoại Trao Đổi Với GVCN</h3>
+              <h3 class="font-bold text-sm md:text-base text-slate-800 flex items-center gap-2"><i class="fa-solid fa-comments text-indigo-600"></i> Hộp thoại trao đổi với GVCN</h3>
               <p class="text-xs text-slate-500">Giáo viên chủ nhiệm lớp 9A3 sẽ nhận và phản hồi tin nhắn</p>
             </div>
             <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200"><i class="fa-solid fa-circle text-[8px] mr-1"></i>Sẵn sàng nhận tin</span>
@@ -1021,7 +1028,7 @@
         <div id="teacherChatView" class="hidden bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div class="border-b pb-3 flex items-center justify-between">
             <div>
-              <h3 class="font-bold text-sm md:text-base text-slate-800 flex items-center gap-2"><i class="fa-solid fa-inbox text-indigo-600"></i> Hộp Thư Tin Nhắn Phụ Huynh Lớp 9A3</h3>
+              <h3 class="font-bold text-sm md:text-base text-slate-800 flex items-center gap-2"><i class="fa-solid fa-inbox text-indigo-600"></i> Hộp thư tin nhắn phụ huynh lớp 9A3</h3>
               <p class="text-xs text-slate-500">Chỉ Giáo viên chủ nhiệm mới có quyền đọc và phản hồi</p>
             </div>
             <span id="teacherMsgCount" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-200">0 tin nhắn</span>
@@ -1033,7 +1040,7 @@
       <!-- TAB CẤU HÌNH GVCN -->
       <div id="tab-cauhinh" class="tab-content hidden space-y-5">
         <div class="bg-gradient-to-r from-indigo-700 to-indigo-900 text-white p-4 rounded-2xl shadow">
-          <h3 class="text-base font-bold"><i class="fa-solid fa-crown text-amber-300 mr-2"></i> Bảng Quản Trị Giáo Viên Chủ Nhiệm</h3>
+          <h3 class="text-base font-bold"><i class="fa-solid fa-crown text-amber-300 mr-2"></i> Bảng quản trị giáo viên chủ nhiệm</h3>
           <p class="text-xs text-indigo-200 mt-0.5">Quản lý học sinh, mật khẩu cán bộ, phụ huynh và quy tắc điểm thi đua</p>
         </div>
         <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-3">
@@ -1049,8 +1056,47 @@
           </div>
           <p id="gvcnRecoveryStatus" class="text-[11px] font-semibold text-slate-500"></p>
         </div>
+
+        <!-- MỐC NĂM HỌC / ĐIỀU CHỈNH TUẦN (GVCN) -->
+        <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-3" id="gvcnSchoolWeekConfig">
+          <h4 class="font-bold text-xs uppercase text-slate-700 flex items-center gap-1.5 border-b pb-2">
+            <i class="fa-solid fa-calendar-day text-indigo-600"></i> Mốc năm học &amp; điều chỉnh tuần
+          </h4>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Chọn <b>bất kỳ tuần nào</b> và đặt ngày bắt đầu (thường là Thứ Hai).
+            <b>Các tuần sau</b> tự kế thừa (+7 ngày/tuần). Các tuần trước giữ nguyên.
+            Điểm thi đua vẫn gắn theo <b>số tuần</b>, chỉ khung ngày hiển thị thay đổi.
+          </p>
+          <div class="flex flex-wrap items-end gap-2">
+            <div class="min-w-[8rem]">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Chọn tuần</label>
+              <select id="adjustWeekSelect" onchange="onAdjustWeekSelectChanged()" class="w-full p-2.5 border rounded-xl text-sm font-bold text-indigo-700 bg-indigo-50 border-indigo-200"></select>
+            </div>
+            <div class="min-w-[12rem]">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Ngày bắt đầu tuần đó</label>
+              <input type="date" id="schoolStartInput" class="w-full p-2.5 border rounded-xl text-sm">
+            </div>
+            <button type="button" onclick="saveAdjustedWeekStart()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow">
+              <i class="fa-solid fa-floppy-disk mr-1"></i> Lưu &amp; kế thừa tuần sau
+            </button>
+            <button type="button" onclick="resetAllWeeksFromWeek1()" class="px-3 py-2.5 bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold rounded-xl hover:bg-amber-100">
+              Xếp lại 35 tuần từ Tuần 1
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="showWeekReport()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow">Xuất báo cáo tuần</button>
+            <button type="button" onclick="showMonthReport()" class="px-3 py-2 bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold rounded-xl shadow">Xuất báo cáo tháng</button>
+          </div>
+          <p id="schoolWeekPreview" class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 rounded-xl px-3 py-2"></p>
+          <div id="weekCalendarList" class="max-h-48 overflow-y-auto custom-scroll border rounded-xl divide-y text-[11px] bg-slate-50"></div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            <b>Ví dụ:</b> Đổi Tuần 10 bắt đầu 15/12/2026 → Tuần 11 = 22/12, Tuần 12 = 29/12… Tuần 1–9 không đổi.
+            Dùng “Xếp lại 35 tuần từ Tuần 1” nếu muốn reset toàn bộ theo ngày Tuần 1 hiện tại.
+          </p>
+        </div>
+
         <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-3">
-          <h4 class="font-bold text-xs uppercase text-slate-700 flex items-center gap-1.5 border-b pb-2"><i class="fa-solid fa-cloud text-indigo-600"></i> Cấu Hình Đồng Bộ Realtime (Firebase)</h4>
+          <h4 class="font-bold text-xs uppercase text-slate-700 flex items-center gap-1.5 border-b pb-2"><i class="fa-solid fa-cloud text-indigo-600"></i> Cấu hình đồng bộ Realtime (Firebase)</h4>
           <div class="flex flex-wrap items-center gap-2">
             <input type="text" id="firebaseUrlInput" placeholder="Nhập URL Realtime Database..." class="flex-1 p-2 border rounded-xl text-xs font-mono">
             <button onclick="saveFirebaseUrl()" class="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow">Lưu URL</button>
@@ -1062,7 +1108,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
             <div>
               <h4 class="font-bold text-xs uppercase text-slate-700 flex items-center gap-1.5">
-                <i class="fa-solid fa-user-graduate text-indigo-600"></i> Danh Sách Học Sinh Lớp 9A3 (<span id="totalStudentsCount">0</span> học sinh)
+                <i class="fa-solid fa-user-graduate text-indigo-600"></i> Danh sách học sinh lớp 9A3 (<span id="totalStudentsCount">0</span> học sinh)
               </h4>
               <p class="text-[11px] text-slate-400">Thêm / xoá / chuyển tổ học sinh</p>
             </div>
@@ -1089,7 +1135,7 @@
           </div>
         </div>
         <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-3">
-          <h4 class="font-bold text-xs uppercase text-slate-700 flex items-center gap-1.5 border-b pb-2"><i class="fa-solid fa-user-shield text-indigo-600"></i> Mật khẩu / Mã PIN Ban Cán Sự Lớp</h4>
+          <h4 class="font-bold text-xs uppercase text-slate-700 flex items-center gap-1.5 border-b pb-2"><i class="fa-solid fa-user-shield text-indigo-600"></i> Mật khẩu / Mã PIN ban cán sự lớp</h4>
           <div class="overflow-x-auto">
             <table class="w-full text-xs text-left">
               <thead class="bg-slate-100 font-bold border-b">
@@ -1106,14 +1152,14 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-3">
             <div class="flex items-center justify-between border-b pb-2">
-              <h4 class="font-bold text-xs uppercase text-slate-700"><i class="fa-solid fa-minus-circle text-red-500 mr-1"></i> Mục Vi Phạm (Trừ điểm)</h4>
+              <h4 class="font-bold text-xs uppercase text-slate-700"><i class="fa-solid fa-minus-circle text-red-500 mr-1"></i> Mục vi phạm (trừ điểm)</h4>
               <button onclick="addRulePrompt('minus')" class="text-xs text-indigo-600 hover:underline font-bold">+ Thêm lỗi</button>
             </div>
             <div id="minusRulesList" class="space-y-1.5 max-h-48 overflow-y-auto custom-scroll pr-1"></div>
           </div>
           <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-3">
             <div class="flex items-center justify-between border-b pb-2">
-              <h4 class="font-bold text-xs uppercase text-slate-700"><i class="fa-solid fa-plus-circle text-emerald-500 mr-1"></i> Mục Tuyên Dương (Cộng điểm)</h4>
+              <h4 class="font-bold text-xs uppercase text-slate-700"><i class="fa-solid fa-plus-circle text-emerald-500 mr-1"></i> Mục tuyên dương (cộng điểm)</h4>
               <button onclick="addRulePrompt('plus')" class="text-xs text-indigo-600 hover:underline font-bold">+ Thêm khen</button>
             </div>
             <div id="plusRulesList" class="space-y-1.5 max-h-48 overflow-y-auto custom-scroll pr-1"></div>
@@ -1125,7 +1171,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
             <div>
               <h4 class="font-bold text-xs uppercase text-slate-700 flex items-center gap-1.5">
-                <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> Lịch Sử Thao Tác Thành Viên
+                <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> Lịch sử thao tác thành viên
               </h4>
               <p class="text-[11px] text-slate-400">Chỉ GVCN xem được • Tự động xoá sau 14 ngày</p>
             </div>
@@ -1187,15 +1233,15 @@
     <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl p-4 md:p-6 max-h-[95vh] overflow-y-auto custom-scroll space-y-4">
       <div class="flex justify-between items-center border-b pb-2">
         <div>
-          <h3 class="font-bold text-sm md:text-base text-slate-800"><i class="fa-solid fa-calendar-check text-indigo-600 mr-1.5"></i> Cập Nhật Thời Khoá Biểu</h3>
+          <h3 class="font-bold text-sm md:text-base text-slate-800"><i class="fa-solid fa-calendar-check text-indigo-600 mr-1.5"></i> Cập nhật thời khóa biểu</h3>
           <p class="text-[11px] text-slate-500">Chọn phân môn cho từng tiết (Thứ 2 - Thứ 6)</p>
         </div>
         <button onclick="closeTkbModal()" class="text-slate-400 hover:text-slate-600 text-lg p-1"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="flex items-center gap-2">
         <span class="text-xs font-bold text-slate-600">Đang chỉnh sửa:</span>
-        <button type="button" onclick="switchTkbModalSession('morning')" id="btnModalMorning" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Buổi Sáng (5 Tiết)</button>
-        <button type="button" onclick="switchTkbModalSession('afternoon')" id="btnModalAfternoon" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">Buổi Chiều (4 Tiết)</button>
+        <button type="button" onclick="switchTkbModalSession('morning')" id="btnModalMorning" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Buổi sáng (5 Tiết)</button>
+        <button type="button" onclick="switchTkbModalSession('afternoon')" id="btnModalAfternoon" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">Buổi chiều (4 Tiết)</button>
       </div>
       <div class="overflow-x-auto border rounded-xl">
         <table class="w-full text-xs text-center border-collapse">
@@ -1214,7 +1260,7 @@
       </div>
       <div class="flex justify-end gap-2 pt-2 border-t">
         <button type="button" onclick="closeTkbModal()" class="px-4 py-2 border rounded-xl text-xs font-semibold text-slate-600">Hủy</button>
-        <button type="button" onclick="saveTkbFromModal()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow">Lưu Thời Khoá Biểu</button>
+        <button type="button" onclick="saveTkbFromModal()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow">Lưu thời khóa biểu</button>
       </div>
     </div>
   </div>
@@ -1230,7 +1276,7 @@
         <div class="p-3 rounded-xl bg-sky-50 border border-sky-100">
           <h4 class="font-bold text-sky-800 mb-1"><i class="fa-solid fa-users mr-1"></i> Phụ huynh / Học sinh</h4>
           <ul class="list-disc pl-5 text-xs space-y-1">
-            <li>Xem <b>Tổng quan con</b>, báo bài, thời khoá biểu, thi đua, sơ đồ lớp.</li>
+            <li>Xem <b>Tổng quan con</b>, báo bài, thời khóa biểu, thi đua, sơ đồ lớp.</li>
             <li>Đánh dấu đã làm bài (nếu có), đọc <b>Thông báo</b>, nhắn tin giáo viên chủ nhiệm.</li>
             <li>Xin nghỉ có lý do → chờ duyệt; xem điểm danh / chuyên cần.</li>
             <li>Cập nhật <b>Thông tin học sinh</b> và sức khỏe; tải ảnh (tự nén, lưu trên máy).</li>
@@ -1241,8 +1287,9 @@
           <h4 class="font-bold text-emerald-800 mb-1"><i class="fa-solid fa-user-shield mr-1"></i> Ban cán sự lớp</h4>
           <ul class="list-disc pl-5 text-xs space-y-1">
             <li>Chấm điểm thi đua theo phạm vi được giao (lớp / tổ).</li>
+            <li><b>Lớp trưởng &amp; Lớp phó học tập</b> được cập nhật thời khóa biểu, kéo thả sơ đồ chỗ ngồi và chuyển tổ học sinh.</li>
             <li>Theo dõi báo bài, sơ đồ lớp; không xem hộp thư riêng của giáo viên chủ nhiệm.</li>
-            <li>Tổ trưởng chỉ chấm học sinh trong tổ của mình.</li>
+            <li>Tổ trưởng chỉ chấm học sinh trong tổ của mình. Lớp phó lao động không chỉnh TKB/sơ đồ.</li>
           </ul>
         </div>
         <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
@@ -1495,7 +1542,7 @@
   <div id="tailieuModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-5 space-y-3">
       <div class="flex justify-between items-center border-b pb-2">
-        <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-file-arrow-down text-emerald-600 mr-1.5"></i> Thêm Tài Liệu Học Tập</h3>
+        <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-file-arrow-down text-emerald-600 mr-1.5"></i> Thêm Tài liệu học tập</h3>
         <button onclick="closeTailieuModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="saveTailieu(event)" class="space-y-3 text-xs font-semibold">
@@ -1575,24 +1622,95 @@ let firebaseDb = null;
 let isConnected = false;
 let cloudLoaded = false; // chỉ ghi lên cloud sau khi đã đọc được dữ liệu cloud
 
-let schoolStartISO = localStorage.getItem('lop9a3_schoolStart') || '2026-09-07';
+let schoolStartISO = localStorage.getItem(STORAGE_PREFIX + 'schoolStart') || localStorage.getItem('lop9a3_schoolStart') || '2026-09-07';
+/** Mảng 35 ngày ISO (YYYY-MM-DD) = ngày bắt đầu từng tuần 1..35. Tuần sau kế thừa +7 ngày từ tuần được chỉnh. */
+let weekStarts = null;
+try {
+  weekStarts = JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'weekStarts') || 'null');
+} catch (e) { weekStarts = null; }
 let SCHOOL_START_DATE = new Date(schoolStartISO + 'T00:00:00');
 let schoolWeeks = [];
+
+function isoFromDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+function fmtDateVN(d) {
+  return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear();
+}
+function ensureWeekStartsArray() {
+  if (Array.isArray(weekStarts) && weekStarts.length === 35 && weekStarts.every(x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x))) {
+    return;
+  }
+  // Khởi tạo từ mốc Tuần 1
+  const base = new Date(schoolStartISO + 'T00:00:00');
+  weekStarts = [];
+  for (let i = 0; i < 35; i++) {
+    const d = new Date(base.getTime() + i * 7 * 86400000);
+    weekStarts.push(isoFromDate(d));
+  }
+}
 function rebuildSchoolWeeks() {
+  ensureWeekStartsArray();
+  schoolStartISO = weekStarts[0] || schoolStartISO;
   SCHOOL_START_DATE = new Date(schoolStartISO + 'T00:00:00');
   schoolWeeks = [];
-  const fmt = d => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
   for (let i = 1; i <= 35; i++) {
-    const start = new Date(SCHOOL_START_DATE.getTime() + (i - 1) * 7 * 86400000);
-    const end = new Date(start.getTime() + 5 * 86400000);
-    schoolWeeks.push({ week: i, startDate: start, endDate: end, startStr: fmt(start), endStr: fmt(end), label: `Tuần ${i} (${fmt(start)} - ${fmt(end)})` });
+    const start = new Date(weekStarts[i - 1] + 'T00:00:00');
+    const end = new Date(start.getTime() + 5 * 86400000); // Thứ 2 → Thứ 7
+    schoolWeeks.push({
+      week: i,
+      startDate: start,
+      endDate: end,
+      startStr: fmtDateVN(start),
+      endStr: fmtDateVN(end),
+      startISO: weekStarts[i - 1],
+      label: 'Tuần ' + i + ' (' + fmtDateVN(start) + ' - ' + fmtDateVN(end) + ')'
+    });
   }
 }
 rebuildSchoolWeeks();
 
+/** Tuần đang diễn ra theo ngày thực (dựa trên khoảng start–end của từng tuần) */
 function getLiveCurrentWeek() {
-  const diffDays = Math.floor((Date.now() - SCHOOL_START_DATE.getTime()) / 86400000);
-  return Math.min(35, Math.max(1, Math.floor(diffDays / 7) + 1));
+  const now = Date.now();
+  for (let i = 0; i < schoolWeeks.length; i++) {
+    const w = schoolWeeks[i];
+    const s = w.startDate.getTime();
+    const e = w.endDate.getTime() + 86400000; // hết ngày end
+    if (now >= s && now < e) return w.week;
+  }
+  // Ngoài khoảng: trước tuần 1 → 1; sau tuần 35 → 35; hoặc khoảng trống giữa các tuần
+  if (now < schoolWeeks[0].startDate.getTime()) return 1;
+  if (now >= schoolWeeks[34].endDate.getTime()) return 35;
+  // Nằm trong khoảng trống (nếu có): lấy tuần gần nhất phía trước
+  for (let i = schoolWeeks.length - 1; i >= 0; i--) {
+    if (now >= schoolWeeks[i].startDate.getTime()) return schoolWeeks[i].week;
+  }
+  return 1;
+}
+
+/**
+ * GVCN đặt ngày bắt đầu cho 1 tuần bất kỳ.
+ * Các tuần SAU (weekNum+1 … 35) tự kế thừa: mỗi tuần +7 ngày từ tuần được chỉnh.
+ * Các tuần TRƯỚC giữ nguyên.
+ */
+function setWeekStartFrom(weekNum, startISO) {
+  ensureWeekStartsArray();
+  const n = parseInt(weekNum, 10);
+  if (!n || n < 1 || n > 35) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(startISO)) return false;
+  const base = new Date(startISO + 'T00:00:00');
+  if (isNaN(base.getTime())) return false;
+  for (let i = n; i <= 35; i++) {
+    const d = new Date(base.getTime() + (i - n) * 7 * 86400000);
+    weekStarts[i - 1] = isoFromDate(d);
+  }
+  if (n === 1) schoolStartISO = weekStarts[0];
+  rebuildSchoolWeeks();
+  return true;
 }
 
 const initialRawStudents = [
@@ -1896,7 +2014,15 @@ function startCloudSync() {
       if (d.studentNotes) studentNotes = d.studentNotes;
       if (d.schoolEvents) schoolEvents = d.schoolEvents;
       if (d.baobaiDone) baobaiDone = d.baobaiDone;
-      if (d.schoolStartISO) { schoolStartISO = d.schoolStartISO; rebuildSchoolWeeks(); }
+      if (Array.isArray(d.weekStarts) && d.weekStarts.length === 35) {
+        weekStarts = d.weekStarts.slice();
+        schoolStartISO = weekStarts[0] || schoolStartISO;
+        rebuildSchoolWeeks();
+      } else if (d.schoolStartISO) {
+        schoolStartISO = d.schoolStartISO;
+        weekStarts = null;
+        rebuildSchoolWeeks();
+      }
       if (d.subjectTeachers) subjectTeachers = d.subjectTeachers;
       if (d.classCommittee) classCommittee = d.classCommittee;
       if (d.studentProfiles) {
@@ -1948,6 +2074,7 @@ async function saveStorage(syncToCloud = true) {
   localStorage.setItem(STORAGE_PREFIX + 'events', JSON.stringify(schoolEvents));
   localStorage.setItem(STORAGE_PREFIX + 'baobaiDone', JSON.stringify(baobaiDone));
   localStorage.setItem(STORAGE_PREFIX + 'schoolStart', schoolStartISO);
+  localStorage.setItem(STORAGE_PREFIX + 'weekStarts', JSON.stringify(weekStarts));
   localStorage.setItem(STORAGE_PREFIX + 'teachers', JSON.stringify(subjectTeachers));
   localStorage.setItem(STORAGE_PREFIX + 'committee', JSON.stringify(classCommittee));
   localStorage.setItem(STORAGE_PREFIX + 'profiles', JSON.stringify(studentProfiles));
@@ -1963,7 +2090,7 @@ async function saveStorage(syncToCloud = true) {
       });
       await firebaseDb.ref(FB_DATA_KEY).set({
         students, officers, rules, scores, baobaiList, taiLieuList, tkbData, messages, activityLog, seatingMap,
-        attendance, leaveRequests, announcements, grades, studentNotes, schoolEvents, baobaiDone, schoolStartISO,
+        attendance, leaveRequests, announcements, grades, studentNotes, schoolEvents, baobaiDone, schoolStartISO, weekStarts,
         subjectTeachers, classCommittee, studentProfiles: profilesCloud, gvcnRecoveryCode,
         updatedAt: Date.now()
       });
@@ -1976,6 +2103,19 @@ function refreshAllViews() {
   cleanOldLogs();
   ensureSeatingMap();
   refreshStudentLoginDropdown();
+  // Đồng bộ dropdown tuần + nhãn sau khi cloud đổi mốc năm học
+  const sel = document.getElementById('selectWeek');
+  if (sel && schoolWeeks.length) {
+    const keep = selectedWeek || getLiveCurrentWeek();
+    sel.innerHTML = schoolWeeks.map(w => '<option value="' + w.week + '">' + w.label + '</option>').join('');
+    selectedWeek = keep;
+    sel.value = String(selectedWeek);
+    if (typeof updateWeekHeaders === 'function') updateWeekHeaders();
+  }
+  if (typeof fillAdjustWeekSelect === 'function') fillAdjustWeekSelect();
+  if (typeof onAdjustWeekSelectChanged === 'function') onAdjustWeekSelectChanged();
+  if (typeof updateSchoolWeekPreview === 'function') updateSchoolWeekPreview();
+  if (typeof renderWeekCalendarList === 'function') renderWeekCalendarList();
   renderScoreboard();
   renderBaobaiHome();
   renderBaobaiOfficerTab();
@@ -2021,7 +2161,15 @@ function forceSyncWithCloud() {
     if (d.studentNotes) studentNotes = d.studentNotes;
     if (d.schoolEvents) schoolEvents = d.schoolEvents;
     if (d.baobaiDone) baobaiDone = d.baobaiDone;
-    if (d.schoolStartISO) { schoolStartISO = d.schoolStartISO; rebuildSchoolWeeks(); }
+    if (Array.isArray(d.weekStarts) && d.weekStarts.length === 35) {
+      weekStarts = d.weekStarts.slice();
+      schoolStartISO = weekStarts[0] || schoolStartISO;
+      rebuildSchoolWeeks();
+    } else if (d.schoolStartISO) {
+      schoolStartISO = d.schoolStartISO;
+      weekStarts = null;
+      rebuildSchoolWeeks();
+    }
     if (d.subjectTeachers) subjectTeachers = d.subjectTeachers;
     if (d.classCommittee) classCommittee = d.classCommittee;
     if (d.studentProfiles) {
@@ -2046,6 +2194,10 @@ function forceSyncWithCloud() {
 // ===== INIT =====
 window.addEventListener('DOMContentLoaded', () => {
   cleanExpiredBaobai();
+  if (typeof refreshWeekSelectorsUI === 'function') refreshWeekSelectorsUI();
+  else {
+    if (typeof updateSchoolWeekPreview === 'function') updateSchoolWeekPreview();
+  }
   const sel = document.getElementById('selectWeek');
   sel.innerHTML = schoolWeeks.map(w => `<option value="${w.week}">${w.label}</option>`).join('');
   selectedWeek = getLiveCurrentWeek();
@@ -2145,7 +2297,7 @@ function startSession() {
     const off = currentUser.officer;
     nameEl.textContent = off.name;
     roleEl.textContent = "Ban Cán Sự / Điều Hành Lớp 9A3";
-    iconEl.className = "fa-solid fa-user-shield text-indigo-600";
+    iconEl.className = "fa-solid fa-user-shield text-emerald-700";
     btnPh.classList.add('hidden');
     btnBb.classList.remove('hidden');
     const btnTl = document.getElementById('btnAddTailieu');
@@ -2163,7 +2315,12 @@ function startSession() {
     } else {
       btnTn.classList.add('hidden');
       btnCfg.classList.add('hidden');
-      btnEditTkb.classList.add('hidden');
+      // Lớp trưởng & Lớp phó học tập được chỉnh TKB + sơ đồ + tổ
+      if (canManageClassLayout()) {
+        btnEditTkb.classList.remove('hidden');
+      } else {
+        btnEditTkb.classList.add('hidden');
+      }
       if (off.role === 'loptruong' || off.role === 'loppho') {
         btnRecord.classList.remove('hidden');
         filterSel.disabled = false;
@@ -2178,7 +2335,7 @@ function startSession() {
     const st = currentUser.student;
     nameEl.textContent = "Phụ huynh em: " + st.name;
     roleEl.textContent = "Học sinh lớp 9A3 - " + st.group;
-    iconEl.className = "fa-solid fa-user-graduate text-indigo-600";
+    iconEl.className = "fa-solid fa-user-graduate text-amber-700";
     btnPh.classList.remove('hidden');
     btnBb.classList.remove('hidden'); // PH cũng xem được báo bài + tài liệu
     const btnTl = document.getElementById('btnAddTailieu');
@@ -2833,6 +2990,9 @@ function renderTkb() {
 }
 
 function openTkbConfigModal() {
+  if (!canManageClassLayout()) {
+    return alert('Chỉ GVCN, Lớp trưởng và Lớp phó học tập được cập nhật thời khóa biểu.');
+  }
   modalTkbSession = 'morning';
   switchTkbModalSession('morning');
   document.getElementById('tkbModal').classList.remove('hidden');
@@ -2866,6 +3026,9 @@ function renderTkbModalGrid() {
 }
 
 async function saveTkbFromModal() {
+  if (!canManageClassLayout()) {
+    return alert('Bạn không có quyền lưu thời khóa biểu.');
+  }
   const list = modalTkbSession === 'morning' ? tkbData.morning : tkbData.afternoon;
   list.forEach((row, idx) => {
     row.mon = document.getElementById(`tkb_edit_${idx}_mon`).value;
@@ -3153,6 +3316,15 @@ async function submitGvcnForgot(e) {
 let forceChangePin = false;
 const DEFAULT_PINS = { student: '9a32026', gvcn: '0207', loptruong: '7101', loppho_ht: '7102', loppho_ld: '7103', totruong1: '7111', totruong2: '7112', totruong3: '7113', totruong4: '7114' };
 
+/** Quyền chỉnh TKB, sơ đồ chỗ ngồi, chuyển tổ: GVCN + Lớp trưởng + Lớp phó học tập */
+function canManageClassLayout() {
+  if (!currentUser || currentUser.type !== 'officer') return false;
+  const o = currentUser.officer || {};
+  return o.role === 'gvcn' || o.role === 'loptruong' || o.id === 'loppho_ht';
+}
+
+
+
 function isUsingDefaultPin() {
   if (!currentUser) return false;
   if (currentUser.type === 'ph') return currentUser.student.pin === DEFAULT_PINS.student;
@@ -3405,7 +3577,7 @@ async function removeRule(type, idx) {
 }
 
 function exportDataJson() {
-  const backup = { students, officers, rules, scores, baobaiList, taiLieuList, tkbData, messages, activityLog, seatingMap, attendance, leaveRequests, announcements, grades, studentNotes, schoolEvents, baobaiDone, schoolStartISO, gvcnRecoveryCode, date: new Date().toISOString() };
+  const backup = { students, officers, rules, scores, baobaiList, taiLieuList, tkbData, messages, activityLog, seatingMap, attendance, leaveRequests, announcements, grades, studentNotes, schoolEvents, baobaiDone, schoolStartISO, weekStarts, gvcnRecoveryCode, date: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -3638,10 +3810,30 @@ function renderSeatCell(idx, isGvcn, topIds) {
 }
 
 async function editStudentNameFromSeat(studentId) {
-  if (!(currentUser?.type === 'officer' && currentUser.officer.role === 'gvcn')) return;
+  if (!canManageClassLayout()) return;
   const idx = students.findIndex(s => s.id === studentId);
   if (idx < 0) return;
-  await editStudentName(idx);
+  const st = students[idx];
+  // Đổi tên (tuỳ chọn)
+  const newName = prompt('Sửa tên học sinh (để trống nếu giữ nguyên):', st.name);
+  if (newName && newName.trim() && newName.trim() !== st.name) {
+    const oldName = st.name;
+    students[idx].name = newName.trim();
+    messages.forEach(m => { if (m.studentId === st.id) m.studentName = students[idx].name; });
+    logActivity('Sửa tên học sinh', `${oldName} → ${students[idx].name}`);
+  }
+  // Chuyển tổ (Lớp trưởng / Lớp phó HT / GVCN)
+  const groups = ['Tổ 1', 'Tổ 2', 'Tổ 3', 'Tổ 4'];
+  const gIn = prompt('Chuyển tổ — nhập: Tổ 1 / Tổ 2 / Tổ 3 / Tổ 4\n(Để trống nếu không đổi)', st.group);
+  if (gIn && gIn.trim() && groups.includes(gIn.trim()) && gIn.trim() !== st.group) {
+    await changeStudentGroup(idx, gIn.trim());
+  } else {
+    await saveStorage(true);
+    renderGvcnConfig();
+    renderScoreboard();
+    renderSeatingChart();
+    refreshStudentLoginDropdown();
+  }
 }
 
 function renderSeatingChart() {
@@ -3649,7 +3841,7 @@ function renderSeatingChart() {
   const grid = document.getElementById('seatingGrid');
   if (!grid) return;
 
-  const isGvcn = currentUser?.type === 'officer' && currentUser.officer.role === 'gvcn';
+  const isGvcn = canManageClassLayout();
   const hint = document.getElementById('sodoEditHint');
   const btnReset = document.getElementById('btnResetSeating');
   const btnSave = document.getElementById('btnSaveSeating');
@@ -3682,7 +3874,7 @@ function renderSeatingChart() {
 }
 
 function onSeatDragStart(e, idx) {
-  if (!(currentUser?.type === 'officer' && currentUser.officer.role === 'gvcn')) {
+  if (!canManageClassLayout()) {
     e.preventDefault();
     return;
   }
@@ -3699,7 +3891,7 @@ function onSeatDragOver(e) {
 
 function onSeatDrop(e, targetIdx) {
   e.preventDefault();
-  if (!(currentUser?.type === 'officer' && currentUser.officer.role === 'gvcn')) return;
+  if (!canManageClassLayout()) return;
   const fromIdx = dragSeatIndex !== null ? dragSeatIndex : parseInt(e.dataTransfer.getData('text/plain'), 10);
   if (isNaN(fromIdx) || fromIdx === targetIdx) return;
   if (!Array.isArray(seatingMap) || seatingMap.length !== SEAT_COUNT) {
@@ -3721,6 +3913,7 @@ function onSeatDragEnd(e) {
 }
 
 async function saveSeatingLayout() {
+  if (!canManageClassLayout()) return alert('Bạn không có quyền lưu sơ đồ lớp.');
   if (!Array.isArray(seatingMap) || seatingMap.length !== SEAT_COUNT) {
     seatingMap = normalizeSeatingMap(seatingMap);
   }
@@ -3733,6 +3926,7 @@ async function saveSeatingLayout() {
 }
 
 async function resetSeatingToDefault() {
+  if (!canManageClassLayout()) return alert('Bạn không có quyền xếp lại sơ đồ lớp.');
   if (!confirm('Xếp lại chỗ ngồi theo tổ (Tổ 1 → hàng 1…)? Vị trí hiện tại sẽ bị ghi đè.')) return;
   seatingMap = buildDefaultSeating();
   logActivity('Xếp lại sơ đồ lớp', 'Theo tổ mặc định');
@@ -4282,21 +4476,114 @@ async function editStudentNote(studentId) {
 }
 
 // ===== MỐC NĂM HỌC =====
-async function saveSchoolStartDate() {
-  const v = document.getElementById('schoolStartInput')?.value;
-  if (!v) return;
-  schoolStartISO = v;
-  rebuildSchoolWeeks();
+function fillAdjustWeekSelect() {
+  const sel = document.getElementById('adjustWeekSelect');
+  if (!sel) return;
+  const curVal = sel.value || String(getLiveCurrentWeek());
+  sel.innerHTML = schoolWeeks.map(w =>
+    '<option value="' + w.week + '">Tuần ' + w.week + ' (' + w.startStr + ' – ' + w.endStr + ')</option>'
+  ).join('');
+  sel.value = curVal;
+  if (!sel.value) sel.value = String(getLiveCurrentWeek());
+}
+
+function onAdjustWeekSelectChanged() {
+  const n = parseInt(document.getElementById('adjustWeekSelect')?.value || '1', 10);
+  const w = schoolWeeks.find(x => x.week === n);
+  const inp = document.getElementById('schoolStartInput');
+  if (inp && w) inp.value = w.startISO || weekStarts[n - 1];
+}
+
+function refreshWeekSelectorsUI() {
   const sel = document.getElementById('selectWeek');
   if (sel) {
+    const keep = selectedWeek || getLiveCurrentWeek();
     sel.innerHTML = schoolWeeks.map(w => '<option value="' + w.week + '">' + w.label + '</option>').join('');
-    selectedWeek = getLiveCurrentWeek();
-    sel.value = selectedWeek;
-    updateWeekHeaders();
+    selectedWeek = keep;
+    sel.value = String(selectedWeek);
+    if (typeof updateWeekHeaders === 'function') updateWeekHeaders();
   }
-  logActivity('Đổi mốc năm học', v);
+  fillAdjustWeekSelect();
+  onAdjustWeekSelectChanged();
+  updateSchoolWeekPreview();
+  renderWeekCalendarList();
+}
+
+/** Lưu ngày bắt đầu cho tuần đang chọn + kế thừa các tuần sau */
+async function saveAdjustedWeekStart() {
+  if (!(currentUser?.type === 'officer' && currentUser.officer.role === 'gvcn')) {
+    return alert('Chỉ giáo viên chủ nhiệm được điều chỉnh lịch tuần.');
+  }
+  const weekNum = parseInt(document.getElementById('adjustWeekSelect')?.value || '0', 10);
+  const v = document.getElementById('schoolStartInput')?.value;
+  if (!weekNum || weekNum < 1 || weekNum > 35) return alert('Chọn tuần hợp lệ (1–35).');
+  if (!v) return alert('Vui lòng chọn ngày bắt đầu cho tuần này.');
+  const ok = setWeekStartFrom(weekNum, v);
+  if (!ok) return alert('Ngày không hợp lệ.');
+  localStorage.setItem(STORAGE_PREFIX + 'schoolStart', schoolStartISO);
+  localStorage.setItem(STORAGE_PREFIX + 'weekStarts', JSON.stringify(weekStarts));
+  selectedWeek = getLiveCurrentWeek();
+  refreshWeekSelectorsUI();
+  try { renderScoreboard(); } catch (e) {}
+  try { renderPhOverview(); } catch (e) {}
+  logActivity('Điều chỉnh lịch tuần', 'Tuần ' + weekNum + ' bắt đầu ' + v + ' (tuần sau kế thừa)');
   await saveStorage(true);
-  alert('Đã cập nhật ngày bắt đầu năm học (Tuần 1).');
+  const w = schoolWeeks.find(x => x.week === weekNum);
+  const last = schoolWeeks[34];
+  alert('Đã lưu.\nTuần ' + weekNum + ': ' + w.startStr + ' – ' + w.endStr +
+    '\nTuần sau đã kế thừa đến Tuần 35 (' + last.startStr + ' – ' + last.endStr + ').' +
+    '\nĐã đồng bộ Firebase cho toàn lớp.');
+}
+
+/** Alias cũ: đặt Tuần 1 */
+async function saveSchoolStartDate() {
+  const sel = document.getElementById('adjustWeekSelect');
+  if (sel) sel.value = '1';
+  return saveAdjustedWeekStart();
+}
+
+/** Reset toàn bộ 35 tuần liên tục từ ngày Tuần 1 hiện tại */
+async function resetAllWeeksFromWeek1() {
+  if (!(currentUser?.type === 'officer' && currentUser.officer.role === 'gvcn')) {
+    return alert('Chỉ GVCN được thao tác.');
+  }
+  const w1 = weekStarts && weekStarts[0] ? weekStarts[0] : schoolStartISO;
+  if (!confirm('Xếp lại toàn bộ 35 tuần liên tục (+7 ngày) kể từ ngày bắt đầu Tuần 1 hiện tại (' + w1 + ')?\nCác chỉnh lệch giữa chừng sẽ bị ghi đè.')) return;
+  weekStarts = null;
+  schoolStartISO = w1;
+  rebuildSchoolWeeks();
+  localStorage.setItem(STORAGE_PREFIX + 'schoolStart', schoolStartISO);
+  localStorage.setItem(STORAGE_PREFIX + 'weekStarts', JSON.stringify(weekStarts));
+  selectedWeek = getLiveCurrentWeek();
+  refreshWeekSelectorsUI();
+  try { renderScoreboard(); } catch (e) {}
+  logActivity('Xếp lại 35 tuần', 'Từ Tuần 1 = ' + w1);
+  await saveStorage(true);
+  alert('Đã xếp lại 35 tuần liên tục từ ' + w1);
+}
+
+function updateSchoolWeekPreview() {
+  const el = document.getElementById('schoolWeekPreview');
+  if (!el) return;
+  const live = getLiveCurrentWeek();
+  const cur = schoolWeeks.find(w => w.week === live) || schoolWeeks[0];
+  const first = schoolWeeks[0];
+  const last = schoolWeeks[schoolWeeks.length - 1];
+  if (!cur || !first) { el.textContent = ''; return; }
+  el.innerHTML = 'Tuần đang diễn ra: <b>Tuần ' + cur.week + '</b> (' + cur.startStr + ' – ' + cur.endStr + ')'
+    + ' · Năm học: ' + first.startStr + ' → ' + last.endStr;
+}
+
+function renderWeekCalendarList() {
+  const box = document.getElementById('weekCalendarList');
+  if (!box) return;
+  const live = getLiveCurrentWeek();
+  box.innerHTML = schoolWeeks.map(w => {
+    const active = w.week === live ? 'bg-amber-50 font-bold text-amber-900' : 'bg-white text-slate-700';
+    return '<div class="flex justify-between gap-2 px-3 py-1.5 ' + active + '">'
+      + '<span>Tuần ' + w.week + (w.week === live ? ' · hiện tại' : '') + '</span>'
+      + '<span class="font-mono">' + w.startStr + ' → ' + w.endStr + '</span></div>';
+  }).join('');
 }
 
 // ===== HOOKS =====
@@ -4340,26 +4627,8 @@ async function saveSchoolStartDate() {
         }
       });
     }
-    let extra = document.getElementById('gvcnExtraConfig');
-    if (!extra) {
-      const tab = document.getElementById('tab-cauhinh');
-      if (tab) {
-        extra = document.createElement('div');
-        extra.id = 'gvcnExtraConfig';
-        extra.className = 'bg-white p-4 rounded-2xl border shadow-sm space-y-3';
-        extra.innerHTML = '<h4 class="font-bold text-xs uppercase text-slate-700 border-b pb-2"><i class="fa-solid fa-calendar-day text-indigo-600 mr-1"></i> Mốc năm học & Sao lưu</h4>' +
-          '<div class="flex flex-wrap items-center gap-2 text-xs"><label class="font-semibold">Ngày bắt đầu Tuần 1:</label>' +
-          '<input type="date" id="schoolStartInput" value="' + schoolStartISO + '" class="p-2 border rounded-xl">' +
-          '<button onclick="saveSchoolStartDate()" class="px-3 py-2 bg-indigo-600 text-white font-bold rounded-xl">Lưu mốc</button>' +
-          '<button onclick="showWeekReport()" class="px-3 py-2 bg-emerald-600 text-white font-bold rounded-xl">Xuất báo cáo tuần</button></div>' +
-          '<p class="text-[11px] text-slate-500 leading-relaxed"><b>Hướng dẫn sao lưu:</b> Bấm “Sao lưu JSON” định kỳ (cuối tuần/tháng). Giữ file trên máy.' +
-          '<br><b>Bảo mật:</b> Không chia sẻ URL Firebase công khai. Nhắc PH đổi PIN. Tổ trưởng chỉ chấm điểm tổ mình.</p>';
-        tab.appendChild(extra);
-      }
-    } else {
-      const inp = document.getElementById('schoolStartInput');
-      if (inp) inp.value = schoolStartISO;
-    }
+    if (typeof refreshWeekSelectorsUI === 'function') refreshWeekSelectorsUI();
+    else if (typeof updateSchoolWeekPreview === 'function') updateSchoolWeekPreview();
   };
   const origSB = renderScoreboard;
   renderScoreboard = function() {
