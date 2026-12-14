@@ -1995,31 +1995,21 @@ function initFirebase() {
     const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
     if (!firebase.apps.length) firebase.initializeApp({ ...firebaseConfig, databaseURL: cleanUrl });
     firebaseDb = firebase.database();
-    firebase.auth().onAuthStateChanged(user => {
-      const gate = document.getElementById('classGate');
-      if (!user || user.email !== CLASS_EMAIL) { gate.style.display = 'flex'; return; }
-      gate.style.display = 'none';
-      if (cloudListening) return;
+    // Đã bỏ cổng mật khẩu lớp: đồng bộ cloud ngay, không bắt đăng nhập Firebase Auth
+    const gate = document.getElementById('classGate');
+    if (gate) gate.style.display = 'none';
+    if (!cloudListening) {
       cloudListening = true;
       startCloudSync();
-    });
+    }
   } catch (e) { console.error("Firebase init error:", e); }
 }
 
+// Giữ hàm trống để tương thích nếu còn chỗ gọi cũ
 async function submitClassGate(e) {
-  e.preventDefault();
-  const input = document.getElementById('classGatePass');
-  const msg = document.getElementById('classGateMsg');
-  msg.textContent = 'Đang kiểm tra...';
-  try {
-    await firebase.auth().signInWithEmailAndPassword(CLASS_EMAIL, input.value);
-    input.value = '';
-    msg.textContent = '';
-  } catch (err) {
-    msg.textContent = err.code === 'auth/network-request-failed' ? 'Không có kết nối mạng.'
-      : err.code === 'auth/too-many-requests' ? 'Nhập sai quá nhiều lần, hãy thử lại sau.'
-      : 'Không đăng nhập được. Kiểm tra lại mật khẩu lớp. (' + err.code + ')';
-  }
+  if (e && e.preventDefault) e.preventDefault();
+  const gate = document.getElementById('classGate');
+  if (gate) gate.style.display = 'none';
 }
 
 function startCloudSync() {
@@ -5062,14 +5052,6 @@ function exportHealthExcel() {
     </div>
   </div>
 
-  <div id="classGate" style="display:none;position:fixed;inset:0;z-index:100;background:#1e3a5f;align-items:center;justify-content:center;padding:16px">
-    <form onsubmit="submitClassGate(event)" style="background:#fff;width:100%;max-width:340px;border-radius:16px;padding:22px;text-align:center">
-      <h3 style="font-weight:700;margin-bottom:6px">Lớp 9A3</h3>
-      <p style="font-size:13px;color:#64748b;margin-bottom:12px">Nhập mật khẩu lớp (chỉ cần một lần trên mỗi máy)</p>
-      <input type="password" id="classGatePass" required autocomplete="current-password" style="width:100%;padding:10px;border:1px solid #cbd5e1;margin-bottom:10px">
-      <button type="submit" style="width:100%;padding:10px;background:#3B7CB8;color:#fff;border:0;border-radius:12px;font-weight:700">Vào trang lớp</button>
-      <p id="classGateMsg" style="font-size:12px;color:#dc2626;margin-top:8px"></p>
-    </form>
-  </div>
+
 </body>
 </html>
