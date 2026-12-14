@@ -868,12 +868,15 @@
               <h3 class="font-bold text-slate-800 text-sm md:text-base flex items-center gap-1.5">
                 <i class="fa-solid fa-border-all text-indigo-600"></i> Sơ đồ lớp 9A3
               </h3>
-              <p class="text-[11px] text-slate-500">THCS Chu Văn An • Kéo thả đổi chỗ / chuyển tổ (GVCN, Lớp trưởng, Lớp phó học tập)</p>
+              <p class="text-[11px] text-slate-500">THCS Chu Văn An • Kéo thả đổi chỗ / chuyển tổ (GVCN, Lớp trưởng, Lớp phó)</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <span id="sodoEditHint" class="hidden text-[11px] text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 font-medium">
-                <i class="fa-solid fa-hand-pointer mr-1"></i>Kéo thả · Bấm <i class="fa-solid fa-pen text-[9px]"></i> sửa tên
+                <i class="fa-solid fa-hand-pointer mr-1"></i>Kéo thả · Bấm <i class="fa-solid fa-pen text-[9px]"></i> sửa tên / tổ
               </span>
+              <button id="btnChangeGroup" onclick="openChangeGroupModal()" class="hidden px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-xl shadow transition">
+                <i class="fa-solid fa-people-arrows mr-1"></i> Chuyển tổ HS
+              </button>
               <button id="btnResetSeating" onclick="resetSeatingToDefault()" class="hidden px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
                 <i class="fa-solid fa-rotate-left mr-1"></i> Xếp lại theo tổ
               </button>
@@ -1197,6 +1200,41 @@
   </main>
 
   <!-- MODALS -->
+
+  <!-- Chuyển tổ học sinh (GVCN / Lớp trưởng / Lớp phó) -->
+  <div id="changeGroupModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-5 space-y-4">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-people-arrows text-amber-600 mr-1.5"></i> Chuyển tổ học sinh</h3>
+        <button type="button" onclick="closeChangeGroupModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-[11px] text-slate-500 leading-relaxed">Dùng khi học sinh đổi tổ (ví dụ từ Tổ 4 sang Tổ 1). Lớp trưởng và lớp phó đều thao tác được.</p>
+      <form onsubmit="submitChangeGroup(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-600 mb-1 font-semibold">Chọn học sinh</label>
+          <select id="cgStudentSelect" required onchange="onCgStudentChange()" class="w-full p-2.5 border rounded-xl text-sm bg-white"></select>
+        </div>
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border">
+          <span class="text-slate-500 font-medium">Tổ hiện tại</span>
+          <span id="cgCurrentGroup" class="font-bold text-indigo-700">—</span>
+        </div>
+        <div>
+          <label class="block text-slate-600 mb-1 font-semibold">Chuyển sang tổ</label>
+          <select id="cgNewGroup" required class="w-full p-2.5 border rounded-xl text-sm bg-white font-semibold text-indigo-700">
+            <option value="Tổ 1">Tổ 1</option>
+            <option value="Tổ 2">Tổ 2</option>
+            <option value="Tổ 3">Tổ 3</option>
+            <option value="Tổ 4">Tổ 4</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeChangeGroupModal()" class="px-3.5 py-2 border rounded-xl font-semibold text-slate-600">Hủy</button>
+          <button type="submit" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow">Xác nhận chuyển tổ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="addStudentModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
     <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-5 space-y-4">
       <div class="flex justify-between items-center border-b pb-2">
@@ -1287,9 +1325,9 @@
           <h4 class="font-bold text-emerald-800 mb-1"><i class="fa-solid fa-user-shield mr-1"></i> Ban cán sự lớp</h4>
           <ul class="list-disc pl-5 text-xs space-y-1">
             <li>Chấm điểm thi đua theo phạm vi được giao (lớp / tổ).</li>
-            <li><b>Lớp trưởng &amp; Lớp phó học tập</b> được cập nhật thời khóa biểu, kéo thả sơ đồ chỗ ngồi và chuyển tổ học sinh.</li>
+            <li><b>Lớp trưởng &amp; Lớp phó</b> được cập nhật thời khóa biểu, kéo thả sơ đồ chỗ ngồi và <b>chuyển tổ học sinh</b> (nút “Chuyển tổ HS” hoặc bút trên ghế).</li>
             <li>Theo dõi báo bài, sơ đồ lớp; không xem hộp thư riêng của giáo viên chủ nhiệm.</li>
-            <li>Tổ trưởng chỉ chấm học sinh trong tổ của mình. Lớp phó lao động không chỉnh TKB/sơ đồ.</li>
+            <li>Tổ trưởng chỉ chấm học sinh trong tổ của mình.</li>
           </ul>
         </div>
         <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
@@ -3320,7 +3358,12 @@ const DEFAULT_PINS = { student: '9a32026', gvcn: '0207', loptruong: '7101', lopp
 function canManageClassLayout() {
   if (!currentUser || currentUser.type !== 'officer') return false;
   const o = currentUser.officer || {};
-  return o.role === 'gvcn' || o.role === 'loptruong' || o.id === 'loppho_ht';
+  // GVCN, Lớp trưởng, Lớp phó học tập, Lớp phó lao động
+  return o.role === 'gvcn' || o.role === 'loptruong' || o.role === 'loppho' || o.id === 'loppho_ht' || o.id === 'loppho_ld';
+}
+/** Chỉ chuyển tổ (cùng nhóm quyền với layout) */
+function canChangeStudentGroup() {
+  return canManageClassLayout();
 }
 
 
@@ -3452,16 +3495,58 @@ function renderGvcnConfig() {
 }
 
 async function changeStudentGroup(idx, newGroup) {
+  if (!canChangeStudentGroup()) {
+    return alert('Chỉ GVCN, Lớp trưởng và Lớp phó được chuyển tổ học sinh.');
+  }
   if (!students[idx] || students[idx].group === newGroup) return;
   const oldGroup = students[idx].group;
   students[idx].group = newGroup;
   logActivity('Chuyển tổ học sinh', `${students[idx].name}: ${oldGroup} → ${newGroup}`);
   await saveStorage(true);
-  renderGvcnConfig();
-  renderScoreboard();
-  renderSeatingChart();
-  refreshStudentLoginDropdown();
+  try { renderGvcnConfig(); } catch (e) {}
+  try { renderScoreboard(); } catch (e) {}
+  try { renderSeatingChart(); } catch (e) {}
+  try { refreshStudentLoginDropdown(); } catch (e) {}
   alert(`Đã chuyển "${students[idx].name}" từ ${oldGroup} → ${newGroup}`);
+}
+
+function openChangeGroupModal() {
+  if (!canChangeStudentGroup()) {
+    return alert('Chỉ GVCN, Lớp trưởng và Lớp phó được chuyển tổ học sinh.');
+  }
+  const sel = document.getElementById('cgStudentSelect');
+  if (!sel) return;
+  const sorted = [...students].sort((a, b) => a.group.localeCompare(b.group, 'vi') || a.name.localeCompare(b.name, 'vi'));
+  sel.innerHTML = sorted.map(s =>
+    '<option value="' + s.id + '">[' + s.group + '] ' + s.name + '</option>'
+  ).join('');
+  if (sorted.length) {
+    document.getElementById('cgNewGroup').value = sorted[0].group;
+    onCgStudentChange();
+  }
+  document.getElementById('changeGroupModal').classList.remove('hidden');
+}
+function closeChangeGroupModal() {
+  document.getElementById('changeGroupModal').classList.add('hidden');
+}
+function onCgStudentChange() {
+  const id = document.getElementById('cgStudentSelect')?.value;
+  const st = students.find(s => s.id === id);
+  const cur = document.getElementById('cgCurrentGroup');
+  if (cur) cur.textContent = st ? st.group : '—';
+  const ng = document.getElementById('cgNewGroup');
+  if (ng && st) ng.value = st.group;
+}
+async function submitChangeGroup(e) {
+  e.preventDefault();
+  if (!canChangeStudentGroup()) return;
+  const id = document.getElementById('cgStudentSelect').value;
+  const newGroup = document.getElementById('cgNewGroup').value;
+  const idx = students.findIndex(s => s.id === id);
+  if (idx < 0) return alert('Không tìm thấy học sinh.');
+  if (students[idx].group === newGroup) return alert('Học sinh đã thuộc ' + newGroup + '.');
+  await changeStudentGroup(idx, newGroup);
+  closeChangeGroupModal();
 }
 
 async function editStudentName(idx) {
@@ -3845,9 +3930,11 @@ function renderSeatingChart() {
   const hint = document.getElementById('sodoEditHint');
   const btnReset = document.getElementById('btnResetSeating');
   const btnSave = document.getElementById('btnSaveSeating');
+  const btnCg = document.getElementById('btnChangeGroup');
   if (hint) hint.classList.toggle('hidden', !isGvcn);
   if (btnReset) btnReset.classList.toggle('hidden', !isGvcn);
   if (btnSave) btnSave.classList.toggle('hidden', !isGvcn);
+  if (btnCg) btnCg.classList.toggle('hidden', !isGvcn);
 
   const topIds = getTopScorerIdsByGroup(selectedWeek);
 
